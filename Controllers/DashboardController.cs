@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using RealEstateAdmin.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RealEstateAdmin.Controllers
 {
+    [Authorize]
     public class DashboardController : Controller
     {
         private readonly IStatisticsService _statisticsService;

@@ -23,4 +23,8 @@ public class User
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     
     public bool IsActive { get; set; } = true;
+    
+    [Required]
+    public string PasswordHash { get; set; } = string.Empty;
+
 }

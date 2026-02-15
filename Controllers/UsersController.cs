@@ -1,9 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using RealEstateAdmin.Models;
 using RealEstateAdmin.Services;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace RealEstateAdmin.Controllers
 {
+    [Authorize]
     public class UsersController : Controller
     {
         private readonly IUserService _userService;

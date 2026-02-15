@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using RealEstateAdmin.Models;
 using RealEstateAdmin.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RealEstateAdmin.Controllers
 {
+    [Authorize]
     public class MessagesController : Controller
     {
         private readonly IMessageService _messageService;
