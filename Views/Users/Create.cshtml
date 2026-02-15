@@ -1,0 +1,92 @@
+@model RealEstateAdmin.Models.User
+
+@{
+    ViewData["Title"] = "Create User";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1>👥 Create New User/Owner</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>User Information</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div class="form-group">
+                            <label asp-for="Name" class="form-label">Full Name</label>
+                            <input asp-for="Name" class="form-control" placeholder="e.g., John Doe" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Email" class="form-label">Email Address</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="e.g., john@example.com" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Phone" class="form-label">Phone Number (Optional)</label>
+                            <input asp-for="Phone" type="tel" class="form-control" placeholder="e.g., +1234567890" />
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Role" class="form-label">Role</label>
+                            <select asp-for="Role" class="form-select">
+                                <option value="Owner">Owner (Can own properties)</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Agent">Agent</option>
+                                <option value="User">User</option>
+                            </select>
+                            <span asp-validation-for="Role" class="text-danger"></span>
+                            <small class="text-muted">Select "Owner" if this user will own properties</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <input asp-for="IsActive" type="checkbox" checked /> Active
+                            </label>
+                            <small class="text-muted d-block">User account is active and can be used</small>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-success">Create User</button>
+                            <a asp-action="Index" class="btn btn-danger">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>ℹ️ Help</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>What is an Owner?</strong></p>
+                    <p>An Owner is a user who owns properties. When creating properties, you'll need to assign them to an owner using their ID.</p>
+
+                    <p class="mt-3"><strong>User Roles:</strong></p>
+                    <ul>
+                        <li><strong>Owner:</strong> Can own properties</li>
+                        <li><strong>Admin:</strong> System administrator</li>
+                        <li><strong>Agent:</strong> Real estate agent</li>
+                        <li><strong>User:</strong> Regular user</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

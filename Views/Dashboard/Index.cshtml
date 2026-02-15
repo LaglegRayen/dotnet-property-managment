@@ -1,0 +1,188 @@
+@model RealEstateAdmin.Services.DashboardStatistics
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1><i class="bi bi-speedometer2"></i> Dashboard</h1>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase mb-0">Total Properties</h6>
+                            <h2 class="mb-0">@Model.TotalProperties</h2>
+                        </div>
+                        <div class="fs-1">
+                            <i class="bi bi-building"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase mb-0">Active Listings</h6>
+                            <h2 class="mb-0">@Model.ActiveListings</h2>
+                        </div>
+                        <div class="fs-1">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase mb-0">Total Users</h6>
+                            <h2 class="mb-0">@Model.TotalUsers</h2>
+                        </div>
+                        <div class="fs-1">
+                            <i class="bi bi-people"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase mb-0">Unread Messages</h6>
+                            <h2 class="mb-0">@Model.UnreadMessages</h2>
+                        </div>
+                        <div class="fs-1">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase mb-0 text-muted">Total Revenue</h6>
+                            <h2 class="mb-0 text-success">$@Model.TotalRevenue.ToString("N2")</h2>
+                        </div>
+                        <div class="fs-1 text-success">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Properties -->
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-building"></i> Recent Properties</h5>
+                    <a asp-controller="Properties" asp-action="Index" class="btn btn-sm btn-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.RecentProperties != null && ((IEnumerable<dynamic>)ViewBag.RecentProperties).Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Address</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var property in ViewBag.RecentProperties)
+                                    {
+                                        <tr>
+                                            <td>@property.Title</td>
+                                            <td>@property.Address</td>
+                                            <td>$@property.Price.ToString("N2")</td>
+                                            <td>
+                                                <span class="badge bg-@(property.Status == "Available" ? "success" : property.Status == "Sold" ? "danger" : "warning")">
+                                                    @property.Status
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a asp-controller="Properties" asp-action="Details" asp-route-id="@property.Id" class="btn btn-sm btn-info">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4 text-muted">
+                            <i class="bi bi-inbox fs-1"></i>
+                            <p>No properties available</p>
+                            <a asp-controller="Properties" asp-action="Create" class="btn btn-primary">Add Property</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Unread Messages -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-envelope"></i> Unread Messages</h5>
+                    <a asp-controller="Messages" asp-action="Index" class="btn btn-sm btn-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.UnreadMessages != null && ((IEnumerable<dynamic>)ViewBag.UnreadMessages).Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var message in ViewBag.UnreadMessages)
+                            {
+                                <a asp-controller="Messages" asp-action="Details" asp-route-id="@message.Id" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">@message.SenderName</h6>
+                                        <small>@message.CreatedAt.ToString("MMM dd")</small>
+                                    </div>
+                                    <p class="mb-1 text-truncate">@message.Subject</p>
+                                    <small class="text-muted">@message.SenderEmail</small>
+                                </a>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4 text-muted">
+                            <i class="bi bi-inbox fs-1"></i>
+                            <p>No unread messages</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

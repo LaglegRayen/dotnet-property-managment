@@ -1,0 +1,73 @@
+@model IEnumerable<RealEstateAdmin.Models.Property>
+
+@{
+    ViewData["Title"] = "Properties";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h1>🏢 Properties</h1>
+        </div>
+        <div class="col-md-6" style="text-align: right;">
+            <a asp-action="Create" class="btn btn-primary">+ Add New Property</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Address</th>
+                                <th>Type</th>
+                                <th>Price</th>
+                                <th>Bedrooms</th>
+                                <th>Bathrooms</th>
+                                <th>Area (sqft)</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var property in Model)
+                            {
+                                <tr>
+                                    <td>@property.Title</td>
+                                    <td>@property.Address</td>
+                                    <td>@property.Type</td>
+                                    <td>$@property.Price.ToString("N2")</td>
+                                    <td>@property.Bedrooms</td>
+                                    <td>@property.Bathrooms</td>
+                                    <td>@property.Area</td>
+                                    <td>
+                                        <span class="badge bg-@(property.Status == "Available" ? "success" : property.Status == "Sold" ? "danger" : "warning")">
+                                            @property.Status
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a asp-action="Details" asp-route-id="@property.Id" class="btn btn-info btn-sm">👁️ View</a>
+                                        <a asp-action="Edit" asp-route-id="@property.Id" class="btn btn-warning btn-sm">✏️ Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@property.Id" class="btn btn-danger btn-sm">🗑️ Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-4 text-muted">
+                    <div style="font-size: 3rem;">📥</div>
+                    <p>No properties found</p>
+                    <a asp-action="Create" class="btn btn-primary">+ Add Your First Property</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
