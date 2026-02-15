@@ -3008,19 +3008,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\user\\.nuget\\packages\\": {}
+    "C:\\Users\\elyes\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\user\\Desktop\\GL3\\.Net\\Projet\\RealEstateAdmin\\RealEstateAdmin.csproj",
+      "projectUniqueName": "C:\\Users\\elyes\\DotnetProjects\\dotnet-property-managment\\RealEstateAdmin.csproj",
       "projectName": "RealEstateAdmin",
-      "projectPath": "c:\\Users\\user\\Desktop\\GL3\\.Net\\Projet\\RealEstateAdmin\\RealEstateAdmin.csproj",
-      "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\user\\Desktop\\GL3\\.Net\\Projet\\RealEstateAdmin\\obj\\",
+      "projectPath": "C:\\Users\\elyes\\DotnetProjects\\dotnet-property-managment\\RealEstateAdmin.csproj",
+      "packagesPath": "C:\\Users\\elyes\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\elyes\\DotnetProjects\\dotnet-property-managment\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\elyes\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -3084,7 +3084,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Users\\elyes\\.dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

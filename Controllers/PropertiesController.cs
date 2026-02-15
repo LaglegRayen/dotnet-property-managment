@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using RealEstateAdmin.Models;
 using RealEstateAdmin.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RealEstateAdmin.Controllers
 {
+    [Authorize]
     public class PropertiesController : Controller
     {
         private readonly IPropertyService _propertyService;

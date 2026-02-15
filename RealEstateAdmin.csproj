@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+      <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,6 +14,12 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="RealEstateAdmin.Tests\obj\project.assets.json" />
+    <_ContentIncludedByDefault Remove="RealEstateAdmin.Tests\obj\RealEstateAdmin.Tests.csproj.nuget.dgspec.json" />
+    <_ContentIncludedByDefault Remove="RealEstateAdmin.Tests\obj\project.packagespec.json" />
   </ItemGroup>
 
 </Project>
